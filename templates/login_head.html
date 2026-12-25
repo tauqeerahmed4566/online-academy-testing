@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Head of Academy Login - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-wrapper">
+    <div class="auth-header">
+      <div style="width: 60px; height: 60px; background: #eff6ff; border-radius: 50%; color: var(--primary-blue); font-size: 1.8rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h2>Head / Admin Login</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Academy Director Portal Access</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('login_head') }}">
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label class="form-label" for="username"><i class="fas fa-user"></i> Username or Email</label>
+        <input type="text" id="username" name="username" class="form-input" placeholder="Enter username" required>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 24px;">
+        <label class="form-label" for="password"><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="password" name="password" class="form-input" placeholder="Enter password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+        <i class="fas fa-sign-in-alt"></i> Login as Head of Academy
+      </button>
+
+      
+
+      <div style="margin-top: 15px; text-align: center;">
+        <a href="{{ url_for('login_select') }}" style="font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Back to Role Selection</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

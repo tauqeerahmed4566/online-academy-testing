@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Demo Booked Successfully - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 60px 20px; text-align: center;">
+  <div class="panel-card" style="max-width: 600px; margin: 0 auto; padding: 45px 30px;">
+    
+    <div style="width: 80px; height: 80px; background: #ecfdf5; border-radius: 50%; color: #059669; font-size: 2.5rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);">
+      <i class="fas fa-check"></i>
+    </div>
+
+    <h2 style="font-size: 2rem; color: var(--dark-blue); margin-bottom: 10px;">Free Demo Request Received!</h2>
+    <p style="font-size: 1.1rem; color: var(--text-dark); margin-bottom: 20px;">
+      Thank you, <strong>{{ student_name }}</strong>. Your demo class request for <strong>{{ subject }}</strong> has been registered.
+    </p>
+
+    <div class="demo-rule-banner" style="text-align: left; margin-bottom: 25px;">
+      <div class="demo-rule-content">
+        <span class="demo-badge"><i class="fas fa-gift"></i> Demo Rule</span>
+        <span class="demo-rule-text">{{ demo_rule }}</span>
+      </div>
+    </div>
+
+    <div style="background: #f8fafc; border: 1px solid var(--border-blue); border-radius: 8px; padding: 18px; text-align: left; margin-bottom: 30px; font-size: 0.95rem;">
+      <h4 style="color: var(--primary-blue); margin-bottom: 8px;"><i class="fas fa-info-circle"></i> What Happens Next?</h4>
+      <ol style="margin-left: 20px; color: var(--text-muted); line-height: 1.6;">
+        <li>Our Academy Head and designated subject tutor will review your request.</li>
+        <li>The tutor will call or WhatsApp you to confirm the exact date and timing for your trial class.</li>
+        <li>Take your <strong>FREE Demo Class</strong> (Physical home visit or Online).</li>
+        <li>Only once you are 100% satisfied will the monthly tuition be confirmed!</li>
+      </ol>
+    </div>
+
+    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+      {% if is_logged_in and current_role == 'student' %}
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">
+          <i class="fas fa-user-graduate"></i> View in My Portal
+        </a>
+      {% else %}
+        <a href="{{ url_for('login_student') }}" class="btn btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Login to Track Demo
+        </a>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

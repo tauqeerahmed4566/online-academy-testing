@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}All 8 Courses - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 20px;">
+  <div class="section-header">
+    <span class="section-subtitle">Academic Curriculum</span>
+    <h2 class="section-title">All 8 Specialized Courses</h2>
+    <p class="section-desc">Each course is taught by our dedicated faculty with verified experience and tailored curriculum.</p>
+  </div>
+
+  <div class="courses-grid">
+    {% for c in courses %}
+      <div class="course-card">
+        <div class="card-header-accent">
+          <div>
+            <span class="course-number">Course #{{ c.id }}</span>
+            <h3 class="course-name">{{ c.name }}</h3>
+          </div>
+          <span class="course-badge-mode">{{ c.mode }}</span>
+        </div>
+
+        <div class="card-body">
+          <div class="teacher-meta">
+            <div class="teacher-avatar-circle">
+              {{ c.teacher_name[:1] }}
+            </div>
+            <div class="teacher-info">
+              <h4>{{ c.teacher_name }}</h4>
+              <span class="teacher-exp-tag"><i class="fas fa-award" style="color: #f59e0b;"></i> {{ c.experience_years }} Years Exp</span>
+            </div>
+          </div>
+
+          <div class="course-spec">
+            <i class="fas fa-star" style="color: #f59e0b;"></i> {{ c.speciality }}
+          </div>
+
+          <ul class="course-details-list">
+            <li><i class="fas fa-clock" style="color: var(--primary-blue);"></i> <strong>Timings:</strong> {{ c.availability_hours }}</li>
+            <li><i class="fas fa-book-reader" style="color: var(--primary-blue);"></i> <strong>Syllabus:</strong> {{ c.syllabus }}</li>
+            <li><i class="fas fa-map-pin" style="color: var(--primary-blue);"></i> <strong>Area:</strong> {{ c.preferred_area or 'Karachi & Online' }}</li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="fee-display">
+            <span class="fee-label">Fees Per Month</span>
+            <span class="fee-amount">PKR {{ "{:,}".format(c.fees_per_month) }}</span>
+          </div>
+          <a href="{{ url_for('book_demo', teacher_id=c.teacher_id, subject=c.name) }}" class="btn btn-gold btn-sm">
+            <i class="fas fa-calendar-check"></i> Book Free Demo
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

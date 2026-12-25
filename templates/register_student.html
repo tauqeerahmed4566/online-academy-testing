@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 20px;">
+  <div class="auth-wrapper" style="max-width: 680px;">
+    <div class="auth-header">
+      <div style="width: 60px; height: 60px; background: #fef3c7; border-radius: 50%; color: #d97706; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h2>Student Details Input Form</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Register to book free demos and connect with qualified tutors</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('register_student') }}">
+      
+      <!-- Account Credentials -->
+      <h4 style="border-bottom: 2px solid var(--border-blue); padding-bottom: 6px; margin-bottom: 15px; color: var(--primary-blue);">
+        1. Account Credentials
+      </h4>
+      <div class="form-grid-2" style="margin-bottom: 18px;">
+        <div class="form-group">
+          <label class="form-label" for="username"><i class="fas fa-user"></i> Username *</label>
+          <input type="text" id="username" name="username" class="form-input" placeholder="e.g. student_hamza" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password"><i class="fas fa-lock"></i> Password *</label>
+          <input type="password" id="password" name="password" class="form-input" placeholder="Create strong password" required>
+        </div>
+      </div>
+
+      <!-- Required Student Details from Requirement #3 -->
+      <h4 style="border-bottom: 2px solid var(--border-blue); padding-bottom: 6px; margin-bottom: 15px; color: var(--primary-blue);">
+        2. Student Learning Profile
+      </h4>
+
+      <div class="form-grid-2" style="margin-bottom: 16px;">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="full_name"><i class="fas fa-id-card"></i> Full Name *</label>
+          <input type="text" id="full_name" name="full_name" class="form-input" placeholder="e.g. Hamza Tariq" required>
+        </div>
+
+        <!-- Class -->
+        <div class="form-group">
+          <label class="form-label" for="class_grade"><i class="fas fa-graduation-cap"></i> Class / Grade *</label>
+          <input type="text" id="class_grade" name="class_grade" class="form-input" placeholder="e.g. Class 9, Matric, O Level, FSC, Hifz" required>
+        </div>
+      </div>
+
+      <div class="form-grid-2" style="margin-bottom: 16px;">
+        <!-- Subject Needed -->
+        <div class="form-group">
+          <label class="form-label" for="subject_needed"><i class="fas fa-book"></i> Subject Needed *</label>
+          <select id="subject_needed" name="subject_needed" class="form-select" required>
+            <option value="" disabled selected>Select Subject</option>
+            <option value="Math">Math</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="English">English</option>
+            <option value="Urdu / Islamiat">Urdu / Islamiat</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Quran / Hifz">Quran / Hifz</option>
+            <option value="Multiple Subjects">Multiple Subjects</option>
+          </select>
+        </div>
+
+        <!-- Area / Location -->
+        <div class="form-group">
+          <label class="form-label" for="area_location"><i class="fas fa-map-marker-alt"></i> Area / Location *</label>
+          <input type="text" id="area_location" name="area_location" class="form-input" placeholder="e.g. Gulshan-e-Iqbal, DHA Phase 6, North Nazimabad" required>
+        </div>
+      </div>
+
+      <div class="form-grid-2" style="margin-bottom: 24px;">
+        <!-- Mode Needed - Online or Physical -->
+        <div class="form-group">
+          <label class="form-label" for="mode_needed"><i class="fas fa-laptop-house"></i> Mode Needed *</label>
+          <select id="mode_needed" name="mode_needed" class="form-select" required>
+            <option value="Online">Online</option>
+            <option value="Physical">Physical (Home Tuition)</option>
+          </select>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label class="form-label" for="phone_number"><i class="fas fa-phone"></i> Phone Number *</label>
+          <input type="text" id="phone_number" name="phone_number" class="form-input" placeholder="e.g. 0333-1122334" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+        <i class="fas fa-check-circle"></i> Register as Student
+      </button>
+
+      <div style="margin-top: 15px; text-align: center;">
+        <span style="font-size: 0.9rem; color: var(--text-muted);">Already have an account? </span>
+        <a href="{{ url_for('login_student') }}" style="font-weight: 600;">Login here</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

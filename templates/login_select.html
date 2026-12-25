@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Select Login Role - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 50px 20px;">
+  <div class="section-header">
+    <span class="section-subtitle">Account Access</span>
+    <h2 class="section-title">Select Your Academy Role</h2>
+    <p class="section-desc">Bright Tutor Academy features 3 dedicated portals for Head of Academy, Teachers, and Students.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto;">
+    
+    <!-- Head / Admin Card -->
+    <div class="panel-card" style="text-align: center; padding: 30px 20px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="width: 70px; height: 70px; background: #eff6ff; border-radius: 50%; color: var(--primary-blue); font-size: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; color: var(--dark-blue);">Head / Admin</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+        Academy head portal to verify teachers, set course fees, track total tuitions, manage demo requests and chatbot data.
+      </p>
+      <a href="{{ url_for('login_head') }}" class="btn btn-primary" style="width: 100%;">
+        <i class="fas fa-sign-in-alt"></i> Head Login
+      </a>
+      <span style="display: block; margin-top: 10px; font-size: 0.8rem; color: #64748b;">(Default: admin / admin123)</span>
+    </div>
+
+    <!-- Teacher Card -->
+    <div class="panel-card" style="text-align: center; padding: 30px 20px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="width: 70px; height: 70px; background: #ecfdf5; border-radius: 50%; color: #059669; font-size: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+        <i class="fas fa-chalkboard-teacher"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; color: var(--dark-blue);">Teacher</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+        Teacher portal to update teaching details, availability timings, accept/reject demo requests, and confirm tuitions.
+      </p>
+      <a href="{{ url_for('login_teacher') }}" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+        <i class="fas fa-sign-in-alt"></i> Teacher Login
+      </a>
+      <a href="{{ url_for('register_teacher') }}" class="btn btn-secondary" style="width: 100%;">
+        <i class="fas fa-user-plus"></i> Register as Teacher
+      </a>
+    </div>
+
+    <!-- Student Card -->
+    <div class="panel-card" style="text-align: center; padding: 30px 20px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="width: 70px; height: 70px; background: #fef3c7; border-radius: 50%; color: #d97706; font-size: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; color: var(--dark-blue);">Student</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+        Student portal to manage your learning profile, track your booked free demos, and view tutor status.
+      </p>
+      <a href="{{ url_for('login_student') }}" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+        <i class="fas fa-sign-in-alt"></i> Student Login
+      </a>
+      <a href="{{ url_for('register_student') }}" class="btn btn-secondary" style="width: 100%;">
+        <i class="fas fa-user-plus"></i> Register as Student
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

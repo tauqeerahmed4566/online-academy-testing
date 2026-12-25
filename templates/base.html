@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Bright Tutor Academy{% endblock %} - Karachi's Premier Home & Online Tutors</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <span>Bright Tutor Academy</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="{{ url_for('courses') }}" class="nav-link"><i class="fas fa-book-open"></i> 8 Courses</a></li>
+        <li><a href="{{ url_for('book_demo') }}" class="nav-link"><i class="fas fa-calendar-check"></i> Book Free Demo</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        {% if is_logged_in %}
+          {% if current_role == 'head' %}
+            <a href="{{ url_for('head_dashboard') }}" class="btn btn-primary btn-sm"><i class="fas fa-user-shield"></i> Head Portal</a>
+          {% elif current_role == 'teacher' %}
+            <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-primary btn-sm"><i class="fas fa-chalkboard-teacher"></i> Teacher Portal</a>
+          {% elif current_role == 'student' %}
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary btn-sm"><i class="fas fa-user-graduate"></i> Student Portal</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        {% else %}
+          <a href="{{ url_for('login_select') }}" class="btn btn-secondary btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+          <a href="{{ url_for('book_demo') }}" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Book Demo</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            <span>{{ message }}</span>
+            <button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;font-weight:bold;font-size:1.1rem;">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Content -->
+  <main style="flex: 1;">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Bright Tutor Academy</h4>
+          <p>Providing verified, highly experienced home and online tutors across Karachi, Pakistan, and worldwide since 2015.</p>
+          <div style="margin-top: 15px;">
+            <span class="demo-badge">Free Demo Policy</span>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: #bfdbfe;">First Demo Class is FREE, after demo tuition will be confirmed.</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Academy Head & Director</h4>
+          <p><strong>{{ head_info.name or 'Sir Muhammad Rizwan' }}</strong></p>
+          <p>📞 Phone: {{ head_info.phone or '0312-9876543' }}</p>
+          <p>✉️ Email: {{ head_info.email or 'head@brighttutor.com' }}</p>
+          <p>📍 Office: {{ head_info.office_address or 'Main University Road, Gulshan-e-Iqbal, Karachi' }}</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Separate Portals</h4>
+          <ul>
+            <li><a href="{{ url_for('login_head') }}"><i class="fas fa-angle-right"></i> Head / Admin Login</a></li>
+            <li><a href="{{ url_for('login_teacher') }}"><i class="fas fa-angle-right"></i> Teacher Login</a></li>
+            <li><a href="{{ url_for('register_teacher') }}"><i class="fas fa-angle-right"></i> Register as Teacher</a></li>
+            <li><a href="{{ url_for('login_student') }}"><i class="fas fa-angle-right"></i> Student Login</a></li>
+            <li><a href="{{ url_for('register_student') }}"><i class="fas fa-angle-right"></i> Register as Student</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Academy Record</h4>
+          <p style="font-size: 1.6rem; font-weight: 800; color: #93c5fd;">{{ total_tuitions }} Tuitions</p>
+          <p>Successfully arranged and confirmed to date with 100% student satisfaction.</p>
+          <div style="margin-top: 10px;">
+            <a href="{{ url_for('book_demo') }}" class="btn btn-gold btn-sm"><i class="fas fa-graduation-cap"></i> Book Free Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bright Tutor Academy. All Rights Reserved. Built with Python Flask, SQLite, and Pure Academy Chatbot.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       AI CHATBOT WIDGET (Appears on EVERY page at bottom right)
+       Answers strictly from chatbot_data.json
+       ========================================================= -->
+  <div class="chatbot-widget">
+    <!-- Chat Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+      <!-- Header -->
+      <div class="chatbot-header">
+        <div class="chatbot-title-box">
+          <div class="chatbot-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="chatbot-header-text">
+            <h4>Bright Academy Assistant</h4>
+            <span><i class="fas fa-circle" style="color: #4ade80; font-size: 0.6rem;"></i> Live from Academy Data</span>
+          </div>
+        </div>
+        <button class="chatbot-close-btn" id="chatbotCloseBtn" title="Minimize Chat">&times;</button>
+      </div>
+
+      <!-- Quick Suggestion Pills -->
+      <div class="chatbot-pills-row">
+        <button class="chat-pill" data-prompt="How many courses do we have? List all 8 courses.">8 Courses</button>
+        <button class="chat-pill" data-prompt="What are the fees of each course?">Fees</button>
+        <button class="chat-pill" data-prompt="What is the demo class rule?">Demo Rule</button>
+        <button class="chat-pill" data-prompt="Who is the head of academy?">Head of Academy</button>
+        <button class="chat-pill" data-prompt="How many tuitions have been given from this academy till now?">Total Tuitions</button>
+        <button class="chat-pill" data-prompt="What is the syllabus of each course?">Syllabus</button>
+        <button class="chat-pill" data-prompt="Who is the teacher of Math?">Math Teacher</button>
+        <button class="chat-pill" data-prompt="Who is the teacher of Physics?">Physics Teacher</button>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="chatbot-messages" id="chatbotMessages">
+        <div class="chat-bubble bot">
+          Hello! 👋 Welcome to <strong>Bright Tutor Academy</strong>.<br><br>
+          I am your academy assistant. You can ask me about our <strong>8 courses</strong>, teachers, fees, demo class rule, head of academy, or total tuitions given!
+        </div>
+
+        <!-- Typing Indicator placeholder -->
+        <div class="chat-typing" id="chatTyping">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="chatbot-input-bar">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Ask about courses, fees, demo rule..." autocomplete="off">
+        <button class="chat-send-btn" id="chatSendBtn" title="Send Question">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Trigger Pill/Button -->
+    <button class="chatbot-trigger-btn" id="chatbotTriggerBtn" title="Click to chat with Academy Assistant">
+      <div class="chatbot-pulse-dot"></div>
+      <div class="chatbot-icon-bubble">
+        <i class="fas fa-comment-dots"></i>
+      </div>
+      <span>Ask Academy Bot</span>
+    </button>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

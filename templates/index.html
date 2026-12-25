@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-badge">
+      <i class="fas fa-check-circle"></i> 100% Verified Qualified Tutors in Karachi & Online
+    </div>
+    <h1 class="hero-title">Pakistan's Trusted Academy for Home & Online Tuitions</h1>
+    <p class="hero-subtitle">
+      Connect with expert educators across 8 core courses. Cambridge (O/A Levels), Karachi Board, Federal Board, and Hifz.
+    </p>
+
+    <div class="hero-actions">
+      <a href="{{ url_for('book_demo') }}" class="btn btn-gold btn-lg">
+        <i class="fas fa-calendar-check"></i> Book Free Demo Class
+      </a>
+      <a href="#courses-section" class="btn btn-secondary btn-lg">
+        <i class="fas fa-book"></i> View 8 Courses
+      </a>
+    </div>
+
+    <!-- Stats Banner -->
+    <div class="stats-banner">
+      <div class="stat-item">
+        <span class="stat-number">8</span>
+        <span class="stat-label">Specialized Courses</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ teacher_count }}</span>
+        <span class="stat-label">Verified Teachers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ total_tuitions }}</span>
+        <span class="stat-label">Total Tuitions Given</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">FREE</span>
+        <span class="stat-label">First Demo Class</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search Section -->
+<div class="container">
+  <div class="search-container">
+    <form action="{{ url_for('search') }}" method="GET" class="search-form">
+      <div class="form-group">
+        <label class="form-label" for="subject"><i class="fas fa-book"></i> Subject / Course</label>
+        <input type="text" id="subject" name="subject" class="form-input" placeholder="e.g. Math, Physics, Quran">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="area"><i class="fas fa-map-marker-alt"></i> Area / Location</label>
+        <input type="text" id="area" name="area" class="form-input" placeholder="e.g. Gulshan, DHA, Online">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="max_fee"><i class="fas fa-coins"></i> Max Fees (PKR)</label>
+        <input type="number" id="max_fee" name="max_fee" class="form-input" placeholder="e.g. 7000">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="mode"><i class="fas fa-laptop-house"></i> Mode</label>
+        <select id="mode" name="mode" class="form-select">
+          <option value="All">All Modes</option>
+          <option value="Online">Online</option>
+          <option value="Physical">Physical (Home)</option>
+          <option value="Both (Online & Physical)">Both</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="height: 44px;">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Demo Class Rule Callout Banner -->
+<div class="container">
+  <div class="demo-rule-banner">
+    <div class="demo-rule-content">
+      <span class="demo-badge"><i class="fas fa-gift"></i> Academy Policy</span>
+      <span class="demo-rule-text">{{ demo_rule }}</span>
+    </div>
+    <a href="{{ url_for('book_demo') }}" class="btn btn-primary btn-sm">
+      <i class="fas fa-arrow-right"></i> Claim Your Free Demo
+    </a>
+  </div>
+</div>
+
+<!-- 8 Courses Section -->
+<section class="container" id="courses-section">
+  <div class="section-header">
+    <span class="section-subtitle">Our Academic Offerings</span>
+    <h2 class="section-title">Explore Our 8 Specialized Courses</h2>
+    <p class="section-desc">Each course is taught by a dedicated subject-matter expert with distinct experience, tailored syllabus, and proven teaching methods.</p>
+  </div>
+
+  <div class="courses-grid">
+    {% for item in teachers_courses %}
+      <div class="course-card">
+        <div class="card-header-accent">
+          <div>
+            <span class="course-number">Course #{{ loop.index }}</span>
+            <h3 class="course-name">{{ item.subject }}</h3>
+          </div>
+          <span class="course-badge-mode">
+            {% if 'Online' in item.mode and 'Physical' in item.mode %}
+              <i class="fas fa-globe"></i> Online & Physical
+            {% elif 'Online' in item.mode %}
+              <i class="fas fa-laptop"></i> Online
+            {% else %}
+              <i class="fas fa-chalkboard-teacher"></i> Physical (Home)
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="card-body">
+          <div class="teacher-meta">
+            <div class="teacher-avatar-circle">
+              {{ item.full_name[:1] }}
+            </div>
+            <div class="teacher-info">
+              <h4>{{ item.full_name }}</h4>
+              <span class="teacher-exp-tag"><i class="fas fa-award" style="color: #f59e0b;"></i> {{ item.experience_years }} Years Experience</span>
+            </div>
+          </div>
+
+          <div class="course-spec">
+            <i class="fas fa-star" style="color: #f59e0b;"></i> <strong>Speciality:</strong> {{ item.speciality }}
+          </div>
+
+          <ul class="course-details-list">
+            <li>
+              <i class="fas fa-clock" style="color: #1d4ed8;"></i>
+              <div><strong>Timings:</strong> {{ item.availability_hours }} ({{ item.hours_per_day }} hr/day)</div>
+            </li>
+            <li>
+              <i class="fas fa-book-reader" style="color: #1d4ed8;"></i>
+              <div><strong>Syllabus:</strong> {{ item.syllabus }}</div>
+            </li>
+            <li>
+              <i class="fas fa-map-pin" style="color: #1d4ed8;"></i>
+              <div><strong>Area:</strong> {{ item.preferred_area or 'Karachi & Online' }}</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="fee-display">
+            <span class="fee-label">Fees Per Month</span>
+            <span class="fee-amount">PKR {{ "{:,}".format(item.fees_per_month) }}</span>
+          </div>
+          <a href="{{ url_for('book_demo', teacher_id=item.id, subject=item.subject) }}" class="btn btn-gold btn-sm">
+            <i class="fas fa-calendar-check"></i> Book Free Demo
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Academy Features Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Why Bright Tutor Academy?</span>
+      <h2 class="section-title">Delivering Academic Excellence with Integrity</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+        <h3>100% Verified Tutors</h3>
+        <p>Every tutor is rigorously vetted by Academy Head Sir Muhammad Rizwan for background, qualifications, and pedagogical experience.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+        <h3>Free Demo Guarantee</h3>
+        <p>First Demo Class is FREE. Only after you are fully satisfied with the demo is the tuition formally confirmed.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-school"></i></div>
+        <h3>Dual Board Mastery</h3>
+        <p>Expert coverage of Cambridge (IGCSE, O Levels, A Levels), Karachi Board (SSC/HSC), Federal Board, and Quranic Tajweed.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Home & Online Options</h3>
+        <p>Study from the comfort of home with physical visits across Karachi or engage via interactive online sessions worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

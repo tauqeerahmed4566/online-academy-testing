@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container dashboard-layout">
+  
+  <div class="dash-header">
+    <div>
+      <span class="section-subtitle">Student Portal</span>
+      <h2 style="margin: 0; font-size: 2.2rem; color: var(--dark-blue);">Welcome, {{ student.full_name if student else current_user }}</h2>
+      <p style="color: var(--text-muted); margin-top: 4px;">Class: <strong>{{ student.class_grade if student else 'Student' }}</strong> | Mode: <strong>{{ student.mode_needed if student else 'Online' }}</strong></p>
+    </div>
+    <div>
+      <a href="{{ url_for('book_demo') }}" class="btn btn-gold btn-lg">
+        <i class="fas fa-calendar-plus"></i> Book Another Free Demo
+      </a>
+    </div>
+  </div>
+
+  <!-- Demo Rule Reminder -->
+  <div class="demo-rule-banner" style="margin-bottom: 25px;">
+    <div class="demo-rule-content">
+      <span class="demo-badge"><i class="fas fa-gift"></i> Academy Policy</span>
+      <span class="demo-rule-text">{{ demo_rule }}</span>
+    </div>
+    <span style="font-size: 0.85rem; color: #1e40af;">Zero registration charges for demo</span>
+  </div>
+
+  <!-- My Demo Requests Table -->
+  <div class="panel-card">
+    <div class="panel-header">
+      <h3 class="panel-title"><i class="fas fa-list-alt" style="color: var(--primary-blue);"></i> My Booked Demo Requests & Status</h3>
+    </div>
+    <div class="panel-body" style="padding: 0;">
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Subject</th>
+              <th>Assigned Tutor</th>
+              <th>Tutor Contact</th>
+              <th>Mode / Area</th>
+              <th>Preferred Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for req in demo_requests %}
+              <tr>
+                <td>#{{ req.id }}</td>
+                <td><strong style="color: var(--primary-blue);">{{ req.subject }}</strong></td>
+                <td>{{ req.teacher_name or 'Academy Assigning Tutor' }}</td>
+                <td>
+                  {% if req.teacher_phone %}
+                    <a href="tel:{{ req.teacher_phone }}"><i class="fas fa-phone-alt"></i> {{ req.teacher_phone }}</a>
+                  {% else %}
+                    <span style="color: #94a3b8;">Pending Assignment</span>
+                  {% endif %}
+                </td>
+                <td>{{ req.mode }} ({{ req.area }})</td>
+                <td>{{ req.preferred_time or 'Flexible' }}</td>
+                <td>
+                  {% if req.status == 'Pending' %}
+                    <span class="status-badge status-pending"><i class="fas fa-clock"></i> Demo Pending</span>
+                  {% elif req.status == 'Accepted' %}
+                    <span class="status-badge status-accepted"><i class="fas fa-check"></i> Demo Accepted</span>
+                  {% elif req.status == 'Tuition Confirmed' %}
+                    <span class="status-badge status-confirmed"><i class="fas fa-check-circle"></i> Tuition Confirmed</span>
+                  {% elif req.status == 'Rejected' %}
+                    <span class="status-badge status-rejected"><i class="fas fa-times-circle"></i> Rejected</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="7" style="text-align: center; padding: 30px; color: #64748b;">
+                  You haven't requested any demo classes yet. Click "Book Another Free Demo" to get started!
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Learning Profile Details Form (Requirement #3) -->
+  {% if student %}
+  <div class="panel-card">
+    <div class="panel-header">
+      <h3 class="panel-title"><i class="fas fa-user-edit" style="color: var(--primary-blue);"></i> My Student Learning Profile</h3>
+    </div>
+    <div class="panel-body">
+      <form action="{{ url_for('update_student_profile') }}" method="POST">
+        <div class="form-grid-2" style="margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="full_name">Full Name *</label>
+            <input type="text" id="full_name" name="full_name" class="form-input" value="{{ student.full_name }}" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="class_grade">Class / Grade *</label>
+            <input type="text" id="class_grade" name="class_grade" class="form-input" value="{{ student.class_grade }}" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="subject_needed">Subject Needed *</label>
+            <input type="text" id="subject_needed" name="subject_needed" class="form-input" value="{{ student.subject_needed }}" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="area_location">Area / Location *</label>
+            <input type="text" id="area_location" name="area_location" class="form-input" value="{{ student.area_location }}" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom: 20px;">
+          <div class="form-group">
+            <label class="form-label" for="mode_needed">Mode Needed - Online or Physical *</label>
+            <select id="mode_needed" name="mode_needed" class="form-select" required>
+              <option value="Online" {% if student.mode_needed == 'Online' %}selected{% endif %}>Online</option>
+              <option value="Physical" {% if student.mode_needed == 'Physical' %}selected{% endif %}>Physical (Home)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone_number">Phone Number *</label>
+            <input type="text" id="phone_number" name="phone_number" class="form-input" value="{{ student.phone_number }}" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">
+          <i class="fas fa-save"></i> Save Student Details
+        </button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 20px;">
+  <div class="section-header">
+    <span class="section-subtitle">Tutor Search</span>
+    <h2 class="section-title">Search Results</h2>
+    <p class="section-desc">
+      Found <strong>{{ results|length }}</strong> tutors matching your criteria:
+      {% if query_subject %}Subject: "<strong>{{ query_subject }}</strong>"{% endif %}
+      {% if query_area %} | Area: "<strong>{{ query_area }}</strong>"{% endif %}
+      {% if query_max_fee %} | Max Fee: "<strong>PKR {{ query_max_fee }}</strong>"{% endif %}
+      {% if query_mode and query_mode != 'All' %} | Mode: "<strong>{{ query_mode }}</strong>"{% endif %}
+    </p>
+  </div>
+
+  <div style="margin-bottom: 25px;">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i> New Search</a>
+  </div>
+
+  <div class="courses-grid">
+    {% for item in results %}
+      <div class="course-card">
+        <div class="card-header-accent">
+          <div>
+            <h3 class="course-name">{{ item.subject }}</h3>
+          </div>
+          <span class="course-badge-mode">{{ item.mode }}</span>
+        </div>
+
+        <div class="card-body">
+          <div class="teacher-meta">
+            <div class="teacher-avatar-circle">
+              {{ item.full_name[:1] }}
+            </div>
+            <div class="teacher-info">
+              <h4>{{ item.full_name }}</h4>
+              <span class="teacher-exp-tag"><i class="fas fa-award" style="color: #f59e0b;"></i> {{ item.experience_years }} Years Exp</span>
+            </div>
+          </div>
+
+          <div class="course-spec">
+            <i class="fas fa-star" style="color: #f59e0b;"></i> {{ item.speciality }}
+          </div>
+
+          <ul class="course-details-list">
+            <li><i class="fas fa-clock" style="color: var(--primary-blue);"></i> <strong>Timings:</strong> {{ item.availability_hours }}</li>
+            <li><i class="fas fa-book-reader" style="color: var(--primary-blue);"></i> <strong>Syllabus:</strong> {{ item.syllabus }}</li>
+            <li><i class="fas fa-map-pin" style="color: var(--primary-blue);"></i> <strong>Area:</strong> {{ item.preferred_area or 'Karachi & Online' }}</li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="fee-display">
+            <span class="fee-label">Fees Per Month</span>
+            <span class="fee-amount">PKR {{ "{:,}".format(item.fees_per_month) }}</span>
+          </div>
+          <a href="{{ url_for('book_demo', teacher_id=item.id, subject=item.subject) }}" class="btn btn-gold btn-sm">
+            <i class="fas fa-calendar-check"></i> Book Free Demo
+          </a>
+        </div>
+      </div>
+    {% else %}
+      <div style="grid-column: 1 / -1; background: #ffffff; padding: 40px; border-radius: 12px; border: 1px solid var(--border-blue); text-align: center;">
+        <i class="fas fa-search" style="font-size: 2.5rem; color: #94a3b8; margin-bottom: 12px;"></i>
+        <h3>No tutors found matching your search.</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Try adjusting your filters or browse all our available courses.</p>
+        <a href="{{ url_for('courses') }}" class="btn btn-primary"><i class="fas fa-book-open"></i> Browse All 8 Courses</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

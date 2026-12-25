@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Book Free Demo Class - Bright Tutor Academy{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 20px;">
+  <div class="auth-wrapper" style="max-width: 680px;">
+    
+    <div class="auth-header">
+      <div style="width: 60px; height: 60px; background: #dbeafe; border-radius: 50%; color: var(--primary-blue); font-size: 1.8rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <h2>Book Your FREE Demo Class</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Experience our teaching quality firsthand before confirming tuition</p>
+    </div>
+
+    <!-- Academy Demo Rule Guarantee Notice -->
+    <div class="demo-rule-banner" style="margin-bottom: 24px;">
+      <div class="demo-rule-content">
+        <span class="demo-badge"><i class="fas fa-shield-alt"></i> Guarantee</span>
+        <span class="demo-rule-text" style="font-size: 0.95rem;">First Demo Class is FREE, after demo tuition will be confirmed.</span>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('book_demo') }}">
+      
+      <div class="form-grid-2" style="margin-bottom: 16px;">
+        <!-- Student Name -->
+        <div class="form-group">
+          <label class="form-label" for="student_name"><i class="fas fa-user"></i> Student Full Name *</label>
+          <input type="text" id="student_name" name="student_name" class="form-input" placeholder="e.g. Sarah Khan" value="{{ current_user or '' }}" required>
+        </div>
+
+        <!-- Student Phone -->
+        <div class="form-group">
+          <label class="form-label" for="student_phone"><i class="fas fa-phone"></i> Phone / WhatsApp Number *</label>
+          <input type="text" id="student_phone" name="student_phone" class="form-input" placeholder="e.g. 0321-9988776" required>
+        </div>
+      </div>
+
+      <div class="form-grid-2" style="margin-bottom: 16px;">
+        <!-- Course / Subject -->
+        <div class="form-group">
+          <label class="form-label" for="subject"><i class="fas fa-book"></i> Subject / Course *</label>
+          <select id="subject" name="subject" class="form-select" required>
+            <option value="" disabled {% if not selected_subject %}selected{% endif %}>Select Course</option>
+            <option value="Math" {% if selected_subject == 'Math' %}selected{% endif %}>1. Math (Sir Tariq Mehmood)</option>
+            <option value="Physics" {% if selected_subject == 'Physics' %}selected{% endif %}>2. Physics (Engr. Farhan Siddiqui)</option>
+            <option value="Chemistry" {% if selected_subject == 'Chemistry' %}selected{% endif %}>3. Chemistry (Dr. Ayesha Khan)</option>
+            <option value="Biology" {% if selected_subject == 'Biology' %}selected{% endif %}>4. Biology (Dr. Zainab Bilal)</option>
+            <option value="English" {% if selected_subject == 'English' %}selected{% endif %}>5. English (Sir Salman Rashid)</option>
+            <option value="Urdu / Islamiat" {% if selected_subject == 'Urdu / Islamiat' %}selected{% endif %}>6. Urdu / Islamiat (Ustadh Qari Hamza)</option>
+            <option value="Computer Science" {% if selected_subject == 'Computer Science' %}selected{% endif %}>7. Computer Science (Sir Bilal Ahmed)</option>
+            <option value="Quran / Hifz" {% if selected_subject == 'Quran / Hifz' %}selected{% endif %}>8. Quran / Hifz (Qari Muhammad Usman)</option>
+          </select>
+        </div>
+
+        <!-- Class / Grade -->
+        <div class="form-group">
+          <label class="form-label" for="student_class"><i class="fas fa-graduation-cap"></i> Student's Class / Grade *</label>
+          <input type="text" id="student_class" name="student_class" class="form-input" placeholder="e.g. Matric / Class 9 / O Level / Inter" required>
+        </div>
+      </div>
+
+      <div class="form-grid-2" style="margin-bottom: 16px;">
+        <!-- Area / Location -->
+        <div class="form-group">
+          <label class="form-label" for="area"><i class="fas fa-map-marker-alt"></i> Area / Location *</label>
+          <input type="text" id="area" name="area" class="form-input" placeholder="e.g. Gulshan, DHA, North Nazimabad, Online" required>
+        </div>
+
+        <!-- Mode -->
+        <div class="form-group">
+          <label class="form-label" for="mode"><i class="fas fa-laptop-house"></i> Mode Preferred *</label>
+          <select id="mode" name="mode" class="form-select" required>
+            <option value="Online">Online via Zoom/Google Meet</option>
+            <option value="Physical">Physical (Home Tutor)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label class="form-label" for="preferred_time"><i class="fas fa-clock"></i> Preferred Demo Time / Day</label>
+        <input type="text" id="preferred_time" name="preferred_time" class="form-input" placeholder="e.g. Tomorrow at 5:00 PM / Weekday evenings">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 24px;">
+        <label class="form-label" for="notes"><i class="fas fa-sticky-note"></i> Specific Topics or Learning Needs</label>
+        <textarea id="notes" name="notes" rows="3" class="form-textarea" placeholder="e.g. Need assistance in Trigonometry for upcoming Cambridge exams..."></textarea>
+      </div>
+
+      <input type="hidden" name="teacher_id" value="{{ selected_teacher_id or '' }}">
+
+      <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">
+        <i class="fas fa-paper-plane"></i> Submit Free Demo Request
+      </button>
+
+      <div style="margin-top: 15px; text-align: center; font-size: 0.85rem; color: #64748b;">
+        <i class="fas fa-lock"></i> No payment required. Your request goes immediately to Head and Assigned Teacher.
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
