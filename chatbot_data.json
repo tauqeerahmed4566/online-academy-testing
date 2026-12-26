@@ -8,7 +8,7 @@
     "office_address": "Main University Road, Gulshan-e-Iqbal, Karachi",
     "about": "Sir Muhammad Rizwan has over 18 years of academic leadership experience in connecting qualified tutors with students across Karachi and globally online."
   },
-  "demo_rule": null,
+  "demo_rule": "First demo class is FREE. After demo, tuition will be confirmed.",
   "total_tuitions_given": 49,
   "courses": [
     {
@@ -133,7 +133,7 @@
     }
   ],
   "faq_rules": {
-    "demo_rule": null,
+    "demo_rule": "First demo class is FREE. After demo, tuition will be confirmed.",
     "out_of_scope_reply": "Sorry, please contact Head of Academy for this."
   }
 }
